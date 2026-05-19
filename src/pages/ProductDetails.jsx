@@ -1,41 +1,31 @@
-import { useParams } from "react-router-dom"
-
-import { useEffect, useContext } from "react"
-
-import Navbar from "../components/Navbar"
-
+import { useParams, useNavigate } from "react-router-dom"
 import products from "../data/products"
-
-import { FaStar } from "react-icons/fa"
-
+import Navbar from "../components/Navbar"
+import Footer from "../components/Footer"
+import { useContext } from "react"
 import { CartContext } from "../context/CartContext"
+import { useEffect } from "react"
 
 function ProductDetails() {
+  useEffect(() => {
+
+  window.scrollTo(0, 0)
+
+}, [])
 
   const { id } = useParams()
+  const navigate = useNavigate()
+
+  const { addToCart } = useContext(CartContext)
 
   const product = products.find(
     (item) => item.id === parseInt(id)
   )
 
-  const { addToCart } = useContext(CartContext)
-
-  // Scroll to top when opening product page
-  useEffect(() => {
-
-    window.scrollTo(0, 0)
-
-  }, [])
-
   if (!product) {
-
-    return (
-      <h1 className="text-center mt-20 text-3xl">
-        Product not found
-      </h1>
-    )
-
+    return <h1>Product not found</h1>
   }
+  
 
   return (
 
@@ -43,131 +33,121 @@ function ProductDetails() {
 
       <Navbar />
 
-      {/* Product Details */}
-      <div className="max-w-7xl mx-auto px-8 py-10 grid md:grid-cols-2 gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-6 py-16">
 
-        {/* Product Image */}
-        <div className="flex justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full max-w-sm h-[350px] object-cover rounded-3xl shadow-xl mx-auto hover:scale-105 transition duration-500"
-          />
+          {/* IMAGE */}
+          <div className="bg-white rounded-[40px] shadow-xl overflow-hidden">
 
-        </div>
-
-        {/* Product Info */}
-        <div>
-
-          <h1 className="text-5xl font-bold text-purple-700 mb-4">
-            {product.name}
-          </h1>
-
-          {/* Category */}
-          <p className="text-lg text-gray-500 mb-4">
-            {product.category}
-          </p>
-
-          {/* Ratings */}
-          <div className="flex items-center gap-2 text-yellow-400 mb-6">
-
-            <FaStar />
-            <FaStar />
-            <FaStar />
-            <FaStar />
-            <FaStar />
-
-            <span className="text-gray-500">
-              (20 reviews)
-            </span>
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-[500px] object-cover hover:scale-105 transition duration-700"
+            />
 
           </div>
 
-          {/* Price */}
-          <p className="text-3xl text-pink-600 font-semibold mb-6">
-            ₹{product.price}
-          </p>
+          {/* DETAILS */}
+          <div>
 
-          {/* Description */}
-          <p className="text-gray-600 leading-7 mb-10">
+            <p className="text-pink-500 font-semibold uppercase tracking-widest">
 
-            Beautiful handcrafted resin art made with premium
-            materials and artistic detailing. Perfect for gifting,
-            decor, and preserving memories forever.
+              {product.category}
 
-          </p>
+            </p>
 
-          {/* Buttons */}
-          <div className="flex gap-4 flex-wrap">
+            <h1 className="text-5xl font-bold text-gray-800 mt-4 leading-tight">
 
-            <button
-              onClick={() => addToCart(product)}
-              className="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full text-lg shadow-lg"
-            >
+              {product.name}
 
-              Add to Cart 🛒
+            </h1>
 
-            </button>
+            <p className="text-4xl font-bold text-purple-700 mt-6">
 
-            <button className="bg-purple-700 hover:bg-purple-800 text-white px-8 py-3 rounded-full text-lg shadow-lg">
+              ₹{product.price}
 
-              Buy Now
+            </p>
 
-            </button>
+            <p className="mt-8 text-gray-600 leading-8 text-lg">
 
-          </div>
+              This handcrafted resin artwork is uniquely designed
+              with premium materials and elegant finishing.
+              Perfect for gifting, home decor, and preserving memories.
 
-        </div>
+            </p>
 
-      </div>
+            {/* BUTTONS */}
+            <div className="flex flex-col sm:flex-row gap-5 mt-10">
 
-      {/* Related Products */}
-      <div className="max-w-7xl mx-auto px-8 pb-20">
-
-        <h2 className="text-4xl font-bold text-center mb-10 text-purple-700">
-
-          You May Also Like
-
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-
-          {products
-            .filter((item) => item.id !== product.id)
-            .slice(0, 4)
-            .map((item) => (
-
-              <div
-                key={item.id}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition duration-300"
+              <button
+                onClick={() => addToCart(product)}
+                className="bg-gradient-to-r from-purple-700 to-pink-500 text-white px-10 py-4 rounded-full text-lg hover:scale-105 transition"
               >
 
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="h-60 w-full object-cover"
-                />
+                Add to Cart 🛒
 
-                <div className="p-4">
+              </button>
 
-                  <h3 className="text-xl font-semibold">
-                    {item.name}
-                  </h3>
+              <button
+                onClick={() => navigate("/cart")}
+                className="border-2 border-purple-700 text-purple-700 px-10 py-4 rounded-full text-lg hover:bg-purple-700 hover:text-white transition"
+              >
 
-                  <p className="text-purple-700 font-bold mt-2">
-                    ₹{item.price}
-                  </p>
+                Go to Cart
 
-                </div>
+              </button>
+
+            </div>
+
+            {/* EXTRA INFO */}
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+              <div className="bg-white p-6 rounded-3xl shadow-md text-center">
+
+                <h3 className="font-bold text-purple-700 text-xl">
+                  Handmade
+                </h3>
+
+                <p className="text-gray-500 mt-2 text-sm">
+                  Crafted with love
+                </p>
 
               </div>
 
-            ))}
+              <div className="bg-white p-6 rounded-3xl shadow-md text-center">
+
+                <h3 className="font-bold text-purple-700 text-xl">
+                  Premium
+                </h3>
+
+                <p className="text-gray-500 mt-2 text-sm">
+                  High quality resin
+                </p>
+
+              </div>
+
+              <div className="bg-white p-6 rounded-3xl shadow-md text-center">
+
+                <h3 className="font-bold text-purple-700 text-xl">
+                  Unique
+                </h3>
+
+                <p className="text-gray-500 mt-2 text-sm">
+                  One-of-a-kind art
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
 
         </div>
 
       </div>
+
+      <Footer />
 
     </div>
 

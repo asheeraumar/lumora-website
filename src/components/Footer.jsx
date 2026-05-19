@@ -1,49 +1,69 @@
-import { Link } from "react-router-dom"
-
 function Footer() {
+
   return (
-    <footer className="bg-purple-700 text-white mt-20">
-      
-      {/* Top footer */}
-      <div className="max-w-7xl mx-auto px-6 py-12 
-                      grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
-        
-        {/* Brand */}
-        <div className="text-center sm:text-left">
-          <h2 className="text-3xl font-bold">Lumorà</h2>
-          <p className="mt-4 text-sm text-purple-100">
-            Handmade resin art crafted with love and creativity.
-          </p>
+
+    <footer className="bg-gradient-to-r from-purple-800 to-pink-600 text-white mt-20">
+
+      <div className="max-w-7xl mx-auto px-6 py-14">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+          {/* BRAND */}
+          <div>
+
+            <h2 className="text-4xl font-bold">
+              Lumorà
+            </h2>
+
+            <p className="mt-4 text-purple-100 leading-7">
+              Handmade resin art crafted with creativity,
+              elegance and love ✨
+            </p>
+
+          </div>
+
+          {/* LINKS */}
+          <div>
+
+            <h3 className="text-2xl font-semibold mb-5">
+              Quick Links
+            </h3>
+
+            <ul className="space-y-3 text-purple-100">
+
+              <li>Home</li>
+              <li>Shop</li>
+              <li>About</li>
+              <li>Contact</li>
+
+            </ul>
+
+          </div>
+
+          {/* CONTACT */}
+          <div>
+
+            <h3 className="text-2xl font-semibold mb-5">
+              Contact
+            </h3>
+
+            <p className="text-purple-100">
+              Chennai, India
+            </p>
+
+            <p className="mt-3 text-purple-100">
+              lumoraresinarts@gmail.com
+            </p>
+
+          </div>
+
         </div>
 
-        {/* Shop */}
-        <div className="text-center sm:text-left">
-          <h3 className="font-semibold text-lg">Shop</h3>
-          <ul className="mt-3 space-y-2 text-purple-100">
-            <li><Link to="/products" className="hover:text-white">Coasters</Link></li>
-            <li><Link to="/products" className="hover:text-white">Bowls</Link></li>
-            <li><Link to="/products" className="hover:text-white">Bookmarks</Link></li>
-          </ul>
-        </div>
+        {/* BOTTOM */}
+        <div className="border-t border-white/20 mt-10 pt-6 text-center text-purple-100">
 
-        {/* Company */}
-        <div className="text-center sm:text-left">
-          <h3 className="font-semibold text-lg">Company</h3>
-          <ul className="mt-3 space-y-2 text-purple-100">
-            <li><Link to="/about" className="hover:text-white">About Us</Link></li>
-            <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
-            <li><Link to="/custom" className="hover:text-white">Custom Orders</Link></li>
-          </ul>
-        </div>
+          © 2026 Lumorà Resin Art — Crafted with Love ✨
 
-        {/* Support */}
-        <div className="text-center sm:text-left">
-          <h3 className="font-semibold text-lg">Support</h3>
-          <ul className="mt-3 space-y-2 text-purple-100">
-            <li><Link to="/help" className="hover:text-white">Help Center</Link></li>
-            <li><Link to="/shipping" className="hover:text-white">Shipping</Link></li>
-            <li><Link to="/returns" className="hover:text-white">Returns</Link></li>
-          </ul>
         </div>
 
       </div>

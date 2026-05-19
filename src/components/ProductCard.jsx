@@ -1,63 +1,82 @@
-import { useContext } from 'react'
-
-import { CartContext } from '../context/CartContext'
-
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom"
+import { ShoppingCart, Heart } from "lucide-react"
+import { useContext } from "react"
+import { CartContext } from "../context/CartContext"
 
 function ProductCard({ product }) {
 
-  const {
-    addToCart,
-    showPopup
-  } = useContext(CartContext)
+  const { addToCart } = useContext(CartContext)
 
   return (
 
-    <div className="relative">
+    <div className="group bg-white/70 backdrop-blur-lg rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition duration-500 border border-pink-100">
 
-      {/* POPUP */}
-      {showPopup && (
+      {/* IMAGE */}
+      <div className="relative overflow-hidden">
 
-        <div className="fixed top-5 right-5 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg z-50">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-72 object-cover group-hover:scale-110 transition duration-700"
+        />
 
-          Product Added To Cart ✅
+        {/* HEART */}
+        <button className="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg hover:scale-110 transition">
 
-        </div>
-
-      )}
-
-      <div className="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition">
-
-        <Link to={`/product/${product.id}`}>
-
-          <img
-            src={product.image}
-            alt={product.name}
-            className="h-72 w-full object-cover"
+          <Heart
+            className="text-pink-500"
+            size={20}
           />
 
-        </Link>
+        </button>
 
-        <div className="p-5">
+        {/* CATEGORY */}
+        <span className="absolute top-4 left-4 bg-purple-700 text-white px-4 py-1 rounded-full text-sm">
 
-          <h3 className="text-2xl font-semibold">
-            {product.name}
-          </h3>
+          {product.category}
 
-          <p className="text-gray-500 mt-2">
-            {product.category}
-          </p>
+        </span>
 
-          <p className="mt-3 text-lg font-bold text-purple-700">
-            ₹{product.price}
-          </p>
+      </div>
+
+      {/* CONTENT */}
+      <div className="p-6">
+
+        <h2 className="text-2xl font-bold text-gray-800">
+
+          {product.name}
+
+        </h2>
+
+        <p className="text-pink-500 font-bold text-2xl mt-3">
+
+          ₹{product.price}
+
+        </p>
+
+        {/* BUTTONS */}
+        <div className="flex gap-3 mt-6">
 
           <button
             onClick={() => addToCart(product)}
-            className="mt-5 bg-purple-600 text-white px-5 py-2 rounded-xl hover:bg-purple-700"
+            className="flex-1 bg-gradient-to-r from-purple-700 to-pink-500 text-white py-3 rounded-full hover:scale-105 transition flex items-center justify-center gap-2"
           >
+
+            <ShoppingCart size={20} />
+
             Add to Cart
+
           </button>
+
+          <Link to={`/product/${product.id}`}>
+
+            <button className="border border-purple-300 px-5 py-3 rounded-full hover:bg-purple-50 transition">
+
+              View
+
+            </button>
+
+          </Link>
 
         </div>
 
